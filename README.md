@@ -1,59 +1,74 @@
-# AngularQuest
+# Angular Quest
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
+Angular Quest is a learning platform for studying Angular. It is built during the RS School Angular course (2026 Q4).
 
-## Development server
+## Tech stack
 
-To start a local development server, run:
+- [Angular](https://angular.dev/) 22 with standalone components
+- TypeScript 6
+- SCSS for styles, with design tokens in `src/styles/tokens.scss`
+- [Vitest](https://vitest.dev/) with jsdom for unit tests
+- ESLint ([angular-eslint](https://github.com/angular-eslint/angular-eslint)) and Prettier for code quality
+- Husky and lint-staged for pre-commit checks
 
-```bash
-ng serve
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── core/       # Singleton services, models, guards, interceptors
+│   ├── features/   # Feature views and pages
+│   ├── layouts/    # Layout shells
+│   └── shared/     # Reusable components, pipes, directives and mock data
+├── styles/         # Global styles and design tokens
+├── index.html
+└── main.ts
+public/             # Static assets, copied as-is into the build
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js `^22.22.3`, `^24.15.0` or `>=26.0.0` (the versions the Angular CLI supports)
+- npm 11 (the version pinned in `packageManager`)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Installation
 
 ```bash
-ng generate --help
+git clone https://github.com/stsTom/angular-quest.git
+cd angular-quest
+npm install
 ```
 
-## Building
+`npm install` also runs the `prepare` script, which sets up the Husky Git hooks.
 
-To build the project run:
+### Run locally
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open http://localhost:4200/. The app reloads when you change a source file.
 
-## Running unit tests
+## npm scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Script           | Command                                        | What it does                                                           |
+| ---------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| `npm start`      | `ng serve`                                     | Starts the development server at http://localhost:4200/.               |
+| `npm run build`  | `ng build`                                     | Builds the app for production into `dist/`.                            |
+| `npm run watch`  | `ng build --watch --configuration development` | Rebuilds the development build each time a file changes.               |
+| `npm test`       | `ng test`                                      | Runs the unit tests with Vitest.                                       |
+| `npm run lint`   | `ng lint`                                      | Checks the code with ESLint.                                           |
+| `npm run format` | `prettier --write src`                         | Formats every file in `src/` with Prettier.                            |
+| `npm run ng`     | `ng`                                           | Runs any Angular CLI command, e.g. `npm run ng -- generate component`. |
+| `prepare`        | `husky`                                        | Installs the Git hooks. Runs on its own after `npm install`.           |
 
-```bash
-ng test
-```
+## Pre-commit checks
 
-## Running end-to-end tests
+Before each commit, Husky runs lint-staged on the staged files only:
 
-For end-to-end (e2e) testing, run:
+- `*.ts`, `*.html`: `eslint --fix`, then `prettier --write`
+- `*.scss`, `*.css`, `*.json`, `*.md`: `prettier --write`
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+If ESLint finds an error it cannot fix, the commit is stopped. Fix the error and commit again.
