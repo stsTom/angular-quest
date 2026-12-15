@@ -53,16 +53,17 @@ Then open http://localhost:4200/. The app reloads when you change a source file.
 
 ## npm scripts
 
-| Script           | Command                                        | What it does                                                           |
-| ---------------- | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| `npm start`      | `ng serve`                                     | Starts the development server at http://localhost:4200/.               |
-| `npm run build`  | `ng build`                                     | Builds the app for production into `dist/`.                            |
-| `npm run watch`  | `ng build --watch --configuration development` | Rebuilds the development build each time a file changes.               |
-| `npm test`       | `ng test`                                      | Runs the unit tests with Vitest.                                       |
-| `npm run lint`   | `ng lint`                                      | Checks the code with ESLint.                                           |
-| `npm run format` | `prettier --write src`                         | Formats every file in `src/` with Prettier.                            |
-| `npm run ng`     | `ng`                                           | Runs any Angular CLI command, e.g. `npm run ng -- generate component`. |
-| `prepare`        | `husky`                                        | Installs the Git hooks. Runs on its own after `npm install`.           |
+| Script             | Command                                        | What it does                                                           |
+| ------------------ | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| `npm start`        | `ng serve`                                     | Starts the development server at http://localhost:4200/.               |
+| `npm run build`    | `ng build`                                     | Builds the app for production into `dist/`.                            |
+| `npm run watch`    | `ng build --watch --configuration development` | Rebuilds the development build each time a file changes.               |
+| `npm test`         | `ng test`                                      | Runs the unit tests with Vitest.                                       |
+| `npm run lint`     | `ng lint`                                      | Checks the code with ESLint.                                           |
+| `npm run lint:fix` | `ng lint --fix`                                | Checks the code with ESLint and fixes what it can automatically.       |
+| `npm run format`   | `prettier --write src`                         | Formats every file in `src/` with Prettier.                            |
+| `npm run ng`       | `ng`                                           | Runs any Angular CLI command, e.g. `npm run ng -- generate component`. |
+| `prepare`          | `husky`                                        | Installs the Git hooks. Runs on its own after `npm install`.           |
 
 ## Pre-commit checks
 
