@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -14,4 +14,8 @@ export class ButtonComponent {
   public disabled = input<boolean>(false);
   public loading = input<boolean>(false);
   public pressed = output<void>();
+
+  protected classes = computed(() => {
+    return `button button--${this.variant()} button--${this.size()} ${this.fullWidth() ? 'button--full' : ''}`;
+  });
 }
