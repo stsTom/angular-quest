@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 :host {
   display: inline-block;
 }
@@ -143,4 +145,29 @@
   height: var(--btn-height-lg);
   padding-inline: var(--btn-padding-x-lg);
   font-size: var(--font-size-md);
+}
+
+.button__spinner {
+  width: var(--btn-spinner-size-md);
+  height: var(--btn-spinner-size-md);
+  border: var(--border-width-medium) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: button-spin var(--duration-spin) linear infinite;
+}
+
+.button--sm .button__spinner {
+  width: var(--btn-spinner-size-sm);
+  height: var(--btn-spinner-size-sm);
+}
+
+.button--lg .button__spinner {
+  width: var(--btn-spinner-size-lg);
+  height: var(--btn-spinner-size-lg);
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

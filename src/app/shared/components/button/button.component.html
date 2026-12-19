@@ -6,6 +6,9 @@
   (click)="pressed.emit()"
 >
   <ng-content select="[button-leading]" />
+  @if (loading()) {
+    <span class="button__spinner" aria-hidden="true"></span>
+  }
   <span class="button__label">
     <ng-content />
   </span>
