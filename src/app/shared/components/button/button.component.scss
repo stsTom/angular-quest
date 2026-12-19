@@ -1,0 +1,146 @@
+:host {
+  display: inline-block;
+}
+
+:host:has(.button--full) {
+  display: block;
+}
+
+.button--full {
+  width: 100%;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--btn-border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  &:disabled {
+    background: var(--btn-disabled-bg);
+    color: var(--btn-disabled-text);
+    border-color: var(--btn-disabled-border);
+    cursor: not-allowed;
+  }
+}
+
+.button__label {
+  white-space: nowrap;
+}
+
+.button--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-primary-bg-hover);
+    color: var(--btn-primary-text-hover);
+    border-color: var(--btn-primary-border-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--btn-primary-bg-active);
+    color: var(--btn-primary-text-active);
+    border-color: var(--btn-primary-border-active);
+  }
+}
+
+.button--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-secondary-bg-hover);
+    color: var(--btn-secondary-text-hover);
+    border-color: var(--btn-secondary-border-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--btn-secondary-bg-active);
+    color: var(--btn-secondary-text-active);
+    border-color: var(--btn-secondary-border-active);
+  }
+}
+
+.button--success {
+  background: var(--btn-success-bg);
+  color: var(--btn-success-text);
+  border-color: var(--btn-success-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-success-bg-hover);
+    color: var(--btn-success-text-hover);
+    border-color: var(--btn-success-border-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--btn-success-bg-active);
+    color: var(--btn-success-text-active);
+    border-color: var(--btn-success-border-active);
+  }
+}
+
+.button--danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
+  border-color: var(--btn-danger-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-danger-bg-hover);
+    color: var(--btn-danger-text-hover);
+    border-color: var(--btn-danger-border-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--btn-danger-bg-active);
+    color: var(--btn-danger-text-active);
+    border-color: var(--btn-danger-border-active);
+  }
+}
+
+.button--ghost {
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-text);
+  border-color: var(--btn-ghost-border);
+
+  &:hover:not(:disabled) {
+    background: var(--btn-ghost-bg-hover);
+    color: var(--btn-ghost-text-hover);
+    border-color: var(--btn-ghost-border-hover);
+  }
+
+  &:active:not(:disabled) {
+    background: var(--btn-ghost-bg-active);
+    color: var(--btn-ghost-text-active);
+    border-color: var(--btn-ghost-border-active);
+  }
+}
+
+.button--sm {
+  height: var(--btn-height-sm);
+  padding-inline: var(--btn-padding-x-sm);
+  font-size: var(--font-size-xs);
+}
+
+.button--md {
+  height: var(--btn-height-md);
+  padding-inline: var(--btn-padding-x-md);
+  font-size: var(--font-size-sm);
+}
+
+.button--lg {
+  height: var(--btn-height-lg);
+  padding-inline: var(--btn-padding-x-lg);
+  font-size: var(--font-size-md);
+}
