@@ -1,206 +1,352 @@
 // Theme colors live in themes.scss; dimensions and typography are shared by all themes.
 :root {
+  --size-0: 0px;
+  --size-05: 2px;
+  --size-1: 4px;
+  --size-2: 8px;
+  --size-3: 12px;
+  --size-4: 16px;
+  --size-5: 20px;
+  --size-6: 24px;
+  --size-7: 28px;
+  --size-8: 32px;
+  --size-9: 36px;
+  --size-10: 40px;
+  --size-11: 48px;
+  --size-12: 56px;
+  --size-13: 64px;
+  --size-14: 72px;
+  --size-15: 80px;
+  --size-16: 96px;
+  --size-17: 112px;
+  --size-18: 128px;
+  --size-19: 144px;
+  --size-20: 160px;
+
   --font-family-sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --font-size-xs: 0.75rem;
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: var(--size-3);
   --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
+  --font-size-md: var(--size-4);
   --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
+  --font-size-xl: var(--size-5);
+  --font-size-2xl: var(--size-6);
+  --font-size-3xl: var(--size-7);
+  --font-size-4xl: var(--size-8);
+  --font-size-5xl: var(--size-9);
+  --font-size-6xl: var(--size-10);
+  --font-size-7xl: var(--size-11);
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  --line-height-none: 1;
   --line-height-tight: 1.25;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
-  --letter-spacing-wide: 0.06em;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+  --letter-spacing-wider: 0.08em;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-none: var(--size-0);
+  --radius-xs: var(--size-1);
+  --radius-sm: var(--size-2);
+  --radius-md: var(--size-3);
+  --radius-lg: var(--size-4);
+  --radius-xl: var(--size-5);
+  --radius-2xl: var(--size-6);
   --radius-full: 9999px;
 
-  --btn-height-sm: 32px;
-  --btn-height-md: 40px;
-  --btn-height-lg: 48px;
-  --btn-padding-x-sm: 12px;
-  --btn-padding-x-md: 16px;
-  --btn-padding-x-lg: 24px;
-  --btn-gap-sm: 4px;
-  --btn-gap-md: 8px;
-  --btn-gap-lg: 12px;
-  --btn-border-width: 1px;
-  --btn-spinner-size-sm: 14px;
-  --btn-spinner-size-md: 16px;
-  --btn-spinner-size-lg: 20px;
+  --border-width-none: var(--size-0);
+  --border-width-thin: 1px;
+  --border-width-medium: var(--size-05);
+  --border-width-thick: var(--size-1);
 
-  --icon-size-xs: 12px;
-  --icon-size-sm: 16px;
-  --icon-size-md: 20px;
-  --icon-size-lg: 24px;
-  --icon-btn-size: 40px;
+  --header-height: var(--size-16);
+  --footer-height: var(--size-14);
 
-  --avatar-size-sm: 24px;
-  --avatar-size-md: 32px;
-  --avatar-size-lg: 48px;
-  --brand-logo-size: 32px;
-  --input-height: 40px;
-  --nav-item-height: 40px;
-  --nav-subitem-height: 36px;
-  --nav-item-padding-x: 12px;
-  --nav-item-gap: 12px;
-  --nav-subitem-indent: 36px;
-  --header-height: 64px;
-  --footer-height: 56px;
   --sidebar-width: 256px;
-  --content-max-width: 1200px;
-  --touch-target-min: 44px;
+  --sidebar-width-collapsed: var(--size-16);
 
-  --focus-ring-width: 2px;
-  --focus-ring-offset: 2px;
-  --focus-ring-offset-inset: -2px;
+  --content-width-sm: 640px;
+  --content-width-md: 960px;
+  --content-width-lg: 1200px;
+
+  --container-padding: var(--size-6);
+  --section-gap: var(--size-12);
+
+  --btn-height-sm: var(--size-8);
+  --btn-height-md: var(--size-10);
+  --btn-height-lg: var(--size-11);
+
+  --btn-padding-x-sm: var(--size-3);
+  --btn-padding-x-md: var(--size-4);
+  --btn-padding-x-lg: var(--size-6);
+
+  --btn-gap-sm: var(--size-1);
+  --btn-gap-md: var(--size-2);
+  --btn-gap-lg: var(--size-3);
+
+  --btn-border-width: var(--border-width-thin);
+
+  --btn-spinner-size-sm: var(--size-3);
+  --btn-spinner-size-md: var(--size-4);
+  --btn-spinner-size-lg: var(--size-5);
+
+  --input-height-sm: var(--size-8);
+  --input-height-md: var(--size-10);
+  --input-height-lg: var(--size-11);
+
+  --input-padding-x: var(--size-3);
+  --input-padding-y: var(--size-2);
+
+  --textarea-min-height: var(--size-16);
+
+  --icon-size-xs: var(--size-3);
+  --icon-size-sm: var(--size-4);
+  --icon-size-md: var(--size-5);
+  --icon-size-lg: var(--size-6);
+  --icon-size-xl: var(--size-8);
+
+  --icon-btn-size-sm: var(--size-8);
+  --icon-btn-size-md: var(--size-10);
+  --icon-btn-size-lg: var(--size-11);
+
+  --avatar-size-xs: var(--size-5);
+  --avatar-size-sm: var(--size-6);
+  --avatar-size-md: var(--size-8);
+  --avatar-size-lg: var(--size-11);
+  --avatar-size-xl: var(--size-13);
+
+  --brand-logo-size: var(--size-8);
+
+  --nav-item-height: var(--size-10);
+  --nav-subitem-height: var(--size-9);
+
+  --nav-item-padding-x: var(--size-3);
+  --nav-item-gap: var(--size-3);
+  --nav-subitem-indent: var(--size-9);
+
+  --card-padding-sm: var(--size-3);
+  --card-padding-md: var(--size-4);
+  --card-padding-lg: var(--size-6);
+
+  --dialog-width-sm: 400px;
+  --dialog-width-md: 560px;
+  --dialog-width-lg: 720px;
+
+  --tooltip-max-width: 280px;
+
+  --touch-target-min: var(--size-11);
+
+  --focus-ring-width: var(--size-05);
+  --focus-ring-offset: var(--size-05);
+  --focus-ring-offset-inset: calc(-1 * var(--size-05));
+
   --opacity-disabled: 0.5;
+  --opacity-muted: 0.65;
+  --opacity-overlay: 0.5;
 
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 6%);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 10%), 0 2px 4px rgb(0 0 0 / 6%);
+  --shadow-lg: 0 10px 15px rgb(0 0 0 / 10%), 0 4px 6px rgb(0 0 0 / 5%);
+  --shadow-xl: 0 20px 25px rgb(0 0 0 / 10%), 0 8px 10px rgb(0 0 0 / 4%);
+
+  --duration-instant: 0ms;
   --duration-fast: 150ms;
   --duration-medium: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
   --duration-spin: 800ms;
+
   --duration-reduced-motion: 1ms;
+
+  --easing-linear: linear;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0, 1);
+  --easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 5%);
-  --shadow-drawer: 0 8px 24px rgb(0 0 0 / 20%);
-  --shadow-dropdown: 0 4px 16px rgb(0 0 0 / 16%);
-
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
   --z-header: 30;
   --z-backdrop: 40;
   --z-drawer: 50;
   --z-dropdown: 60;
+  --z-popover: 70;
+  --z-tooltip: 80;
+  --z-toast: 90;
+  --z-modal: 100;
+
+  // Colors
+  $color-white: #ffffff;
+  $color-black: #000000;
+  $color-brand: #dd0031;
+
+  $color-bg: var(--color-bg);
+  $color-on-bg: var(--color-on-bg);
+  $color-on-bg-low: var(--color-on-bg-low);
+  $color-surface: var(--color-surface);
+  $color-surface-low: var(--color-surface-low);
+  $color-primary: var(--color-primary);
+  $color-on-primary: var(--color-on-primary);
+  $color-secondary: var(--color-secondary);
+  $color-secondary-hover: var(--color-secondary-hover);
+  $color-accent: var(--color-accent);
+  $color-on-accent: var(--color-on-accent);
+  $color-success-bg: var(--color-success-bg);
+  $color-success: var(--color-success);
+  $color-success-border: var(--color-success-border);
+  $color-error-bg: var(--color-error-bg);
+  $color-error: var(--color-error);
+  $color-error-border: var(--color-error-border);
+  $color-outline: var(--color-outline);
+  $color-outline-variant: var(--color-outline-variant);
+
+  // Sizes
+  $size-0: var(--size-0);
+  $size-05: var(--size-05);
+  $size-1: var(--size-1);
+  $size-2: var(--size-2);
+  $size-3: var(--size-3);
+  $size-4: var(--size-4);
+  $size-5: var(--size-5);
+  $size-6: var(--size-6);
+  $size-7: var(--size-7);
+  $size-8: var(--size-8);
+  $size-9: var(--size-9);
+  $size-10: var(--size-10);
+  $size-11: var(--size-11);
+  $size-12: var(--size-12);
+  $size-13: var(--size-13);
+  $size-14: var(--size-14);
+  $size-15: var(--size-15);
+  $size-16: var(--size-16);
+  $size-17: var(--size-17);
+  $size-18: var(--size-18);
+  $size-19: var(--size-19);
+  $size-20: var(--size-20);
+
+  // Radius
+  $corner-extra-small: var(--radius-xs);
+  $corner-small: var(--radius-sm);
+  $corner-medium: var(--radius-md);
+  $corner-large: var(--radius-lg);
+  $corner-extra-large: var(--radius-xl);
+  $corner-full: var(--radius-full);
+
+  // Typography
+  $font-family-inter: var(--font-family-sans);
+  $font-family-mono: var(--font-family-mono);
+
+  $font-size-display-large: var(--font-size-5xl);
+  $font-size-display-medium: var(--font-size-4xl);
+  $font-size-display-small: var(--font-size-3xl);
+
+  $font-size-headline-large: var(--font-size-2xl);
+  $font-size-headline-medium: var(--font-size-xl);
+  $font-size-headline-small: var(--font-size-lg);
+
+  $font-size-body-large: var(--font-size-md);
+  $font-size-body-medium: var(--font-size-sm);
+  $font-size-body-small: var(--font-size-xs);
+
+  $font-size-label-large: var(--font-size-sm);
+  $font-size-label-medium: var(--font-size-xs);
+  $font-size-label-small: var(--font-size-2xs);
+
+  $font-weight-regular: var(--font-weight-regular);
+  $font-weight-medium: var(--font-weight-medium);
+  $font-weight-semibold: var(--font-weight-semibold);
+  $font-weight-bold: var(--font-weight-bold);
+
+  $line-height-tight: var(--line-height-tight);
+  $line-height-base: var(--line-height-normal);
+  $line-height-relaxed: var(--line-height-relaxed);
+
+  // Buttons
+  $button-height-small: var(--btn-height-sm);
+  $button-height-medium: var(--btn-height-md);
+  $button-height-large: var(--btn-height-lg);
+
+  $button-small-padding: 0 var(--btn-padding-x-sm);
+  $button-medium-padding: 0 var(--btn-padding-x-md);
+  $button-large-padding: 0 var(--btn-padding-x-lg);
+
+  $button-border-width: var(--btn-border-width);
+  $button-gap: var(--btn-gap-md);
+
+  // Icons
+  $icon-size-small: var(--icon-size-sm);
+  $icon-size-medium: var(--icon-size-md);
+  $icon-size-large: var(--icon-size-lg);
+  $icon-button-size: var(--icon-btn-size-md);
+
+  // Avatars
+  $avatar-size: var(--avatar-size-md);
+
+  // Inputs
+  $input-height: var(--input-height-md);
+
+  // Accessibility
+  $opacity-disabled: var(--opacity-disabled);
+  $touch-target-min: var(--touch-target-min);
+
+  // Layout
+  $header-height: var(--header-height);
+  $footer-height: var(--footer-height);
+  $sidebar-width: var(--sidebar-width);
+
+  $nav-item-height: var(--nav-item-height);
+  $nav-subitem-height: var(--nav-subitem-height);
+
+  // Focus and motion
+  $focus-ring-width: var(--focus-ring-width);
+  $focus-ring-offset: var(--focus-ring-offset);
+  $focus-ring-color: var(--focus-ring-color);
+
+  $transition-fast: var(--duration-fast) var(--easing-standard);
+
+  // Shadows
+  $shadow-xs: var(--shadow-xs);
+  $shadow-sm: var(--shadow-sm);
+  $shadow-md: var(--shadow-md);
+  $shadow-lg: var(--shadow-lg);
+  $shadow-xl: var(--shadow-xl);
+
+  // Z-index
+  $z-header: var(--z-header);
+  $z-backdrop: var(--z-backdrop);
+  $z-drawer: var(--z-drawer);
+  $z-dropdown: var(--z-dropdown);
+  $z-sidebar: var(--z-drawer);
+  $z-overlay: var(--z-backdrop);
+
+  $bp-xs: 480px;
+  $bp-sm: 640px;
+  $bp-md: 768px;
+  $bp-lg: 1024px;
+  $bp-xl: 1280px;
+  $bp-2xl: 1536px;
+
+  $breakpoint-mobile: $bp-xs;
+  $breakpoint-tablet: $bp-md;
+  $breakpoint-desktop: $bp-xl;
+
+  $breakpoints: (
+    xs: $bp-xs,
+    sm: $bp-sm,
+    md: $bp-md,
+    lg: $bp-lg,
+    xl: $bp-xl,
+    2xl: $bp-2xl,
+  );
 }
-
-// Existing SCSS aliases remain available to styles that already use the original token names.
-$color-white: #ffffff;
-$color-black: #000000;
-$color-brand: #dd0031;
-
-$color-bg: var(--color-bg);
-$color-on-bg: var(--color-on-bg);
-$color-on-bg-low: var(--color-on-bg-low);
-$color-surface: var(--color-surface);
-$color-surface-low: var(--color-surface-low);
-$color-primary: var(--color-primary);
-$color-on-primary: var(--color-on-primary);
-$color-secondary: var(--color-secondary);
-$color-secondary-hover: var(--color-secondary-hover);
-$color-accent: var(--color-accent);
-$color-on-accent: var(--color-on-accent);
-$color-success-bg: var(--color-success-bg);
-$color-success: var(--color-success);
-$color-success-border: var(--color-success-border);
-$color-error-bg: var(--color-error-bg);
-$color-error: var(--color-error);
-$color-error-border: var(--color-error-border);
-$color-outline: var(--color-outline);
-$color-outline-variant: var(--color-outline-variant);
-
-$size-05: 4px;
-$size-1: 8px;
-$size-2: 16px;
-$size-3: 24px;
-$size-4: 32px;
-$size-5: 40px;
-$size-6: 48px;
-$size-7: 56px;
-$size-8: 64px;
-
-$corner-extra-small: var(--radius-sm);
-$corner-small: var(--radius-md);
-$corner-medium: var(--radius-md);
-$corner-large: var(--radius-lg);
-$corner-extra-large: 16px;
-$corner-full: var(--radius-full);
-
-$font-family-inter: var(--font-family-sans);
-$font-family-mono: var(--font-family-mono);
-$font-size-display-large: 36px;
-$font-size-display-medium: 32px;
-$font-size-display-small: 28px;
-$font-size-headline-large: var(--font-size-2xl);
-$font-size-headline-medium: var(--font-size-xl);
-$font-size-headline-small: var(--font-size-lg);
-$font-size-body-large: var(--font-size-md);
-$font-size-body-medium: var(--font-size-sm);
-$font-size-body-small: 13px;
-$font-size-label-large: var(--font-size-sm);
-$font-size-label-medium: var(--font-size-xs);
-$font-size-label-small: 11px;
-
-$font-weight-regular: var(--font-weight-regular);
-$font-weight-medium: var(--font-weight-medium);
-$font-weight-semibold: var(--font-weight-semibold);
-$font-weight-bold: var(--font-weight-bold);
-$line-height-tight: var(--line-height-tight);
-$line-height-base: var(--line-height-normal);
-
-$button-height-small: var(--btn-height-sm);
-$button-height-medium: var(--btn-height-md);
-$button-height-large: var(--btn-height-lg);
-$button-small-padding: 0 var(--btn-padding-x-sm);
-$button-medium-padding: 0 var(--btn-padding-x-md);
-$button-large-padding: 0 var(--btn-padding-x-lg);
-$button-border-width: var(--btn-border-width);
-$button-gap: var(--btn-gap-md);
-
-$icon-size-small: var(--icon-size-sm);
-$icon-size-medium: var(--icon-size-md);
-$icon-size-large: var(--icon-size-lg);
-$icon-button-size: var(--icon-btn-size);
-$avatar-size: var(--avatar-size-md);
-$input-height: var(--input-height);
-$opacity-disabled: var(--opacity-disabled);
-$touch-target-min: var(--touch-target-min);
-
-$header-height: var(--header-height);
-$footer-height: var(--footer-height);
-$sidebar-width: var(--sidebar-width);
-$nav-item-height: var(--nav-item-height);
-$nav-subitem-height: var(--nav-subitem-height);
-
-$focus-ring-width: var(--focus-ring-width);
-$focus-ring-offset: var(--focus-ring-offset);
-$focus-ring-color: var(--focus-ring-color);
-$transition-fast: var(--duration-fast) var(--easing-standard);
-$shadow-sm: var(--shadow-card);
-$shadow-md: var(--shadow-drawer);
-$z-header: var(--z-header);
-$z-backdrop: var(--z-backdrop);
-$z-drawer: var(--z-drawer);
-$z-dropdown: var(--z-dropdown);
-$z-sidebar: var(--z-drawer);
-$z-overlay: var(--z-backdrop);
-
-$bp-mobile: 375px;
-$bp-tablet: 768px;
-$bp-desktop: 1440px;
-$breakpoint-mobile: $bp-mobile;
-$breakpoint-tablet: $bp-tablet;
-$breakpoint-desktop: $bp-desktop;
-$breakpoints: (
-  mobile: $bp-mobile,
-  tablet: $bp-tablet,
-  desktop: $bp-desktop,
-);
