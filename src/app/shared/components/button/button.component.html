@@ -1,1 +1,13 @@
-<p>button works!</p>
+<button
+  class="button"
+  [attr.type]="type()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading()"
+  (click)="pressed.emit()"
+>
+  <ng-content select="[button-leading]" />
+  <span class="button__label">
+    <ng-content />
+  </span>
+  <ng-content select="[button-trailing]" />
+</button>
