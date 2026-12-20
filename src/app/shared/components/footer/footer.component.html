@@ -1,1 +1,33 @@
-<p>footer works!</p>
+<footer class="footer">
+  <div class="footer__team">
+    <p>
+      {{ teamName() }} ·
+      <a [href]="teamGitHubUrl()" class="footer__link" target="_blank" rel="noopener noreferrer"
+        >Repository</a
+      >
+    </p>
+    <ul class="footer__members">
+      @for (member of teamMembers(); track member.githubUrl) {
+        <li>
+          <a
+            [href]="member.githubUrl"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ member.name }}</a
+          >
+        </li>
+      }
+    </ul>
+  </div>
+  <div class="footer__year">
+    <p>{{ year() }}</p>
+  </div>
+  <div class="footer__course">
+    <p>
+      <a [href]="courseUrl()" class="footer__link" target="_blank" rel="noopener noreferrer">{{
+        courseName()
+      }}</a>
+    </p>
+  </div>
+</footer>
