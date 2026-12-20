@@ -1,14 +1,14 @@
 export const TEAM = [
   {
-    name: 'Mohira Kadamboyeva',
+    name: 'Mohira',
     githubUrl: 'https://github.com/systemkiller03',
   },
   {
-    name: 'Aleksander Kulpin',
+    name: 'Aleksander',
     githubUrl: 'https://github.com/ak-prg',
   },
   {
-    name: 'Stsiapan Tamilau',
+    name: 'Stsiapan',
     githubUrl: 'https://github.com/ststom',
   },
 ];
