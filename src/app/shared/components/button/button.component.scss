@@ -6,11 +6,8 @@
   display: block;
 }
 
-.button--full {
-  width: 100%;
-}
-
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -18,23 +15,77 @@
   border-radius: var(--radius-md);
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
   cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
 
   &:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: var(--focus-ring-offset);
   }
 
-  &:disabled {
+  &:disabled:not([aria-busy='true']),
+  &[aria-disabled='true'] {
     background: var(--btn-disabled-bg);
     color: var(--btn-disabled-text);
     border-color: var(--btn-disabled-border);
     cursor: not-allowed;
   }
+
+  &[aria-busy='true'] {
+    cursor: progress;
+  }
+}
+
+.button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
 }
 
 .button__label {
   white-space: nowrap;
+}
+
+:host ::ng-deep [button-leading],
+:host ::ng-deep [button-trailing] {
+  flex-shrink: 0;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+}
+
+.button--sm {
+  --_icon-size: var(--icon-size-sm);
+
+  height: var(--btn-height-sm);
+  padding-inline: var(--btn-padding-x-sm);
+  gap: var(--btn-gap-sm);
+  font-size: var(--font-size-sm);
+}
+
+.button--md {
+  --_icon-size: var(--icon-size-md);
+
+  height: var(--btn-height-md);
+  padding-inline: var(--btn-padding-x-md);
+  gap: var(--btn-gap-md);
+  font-size: var(--font-size-md);
+}
+
+.button--lg {
+  --_icon-size: var(--icon-size-lg);
+
+  height: var(--btn-height-lg);
+  padding-inline: var(--btn-padding-x-lg);
+  gap: var(--btn-gap-lg);
+  font-size: var(--font-size-lg);
+}
+
+.button--full {
+  width: 100%;
 }
 
 @each $variant in primary, secondary, success, danger, ghost {
@@ -43,13 +94,13 @@
     color: var(--btn-#{$variant}-text);
     border-color: var(--btn-#{$variant}-border);
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
       background: var(--btn-#{$variant}-bg-hover);
       color: var(--btn-#{$variant}-text-hover);
       border-color: var(--btn-#{$variant}-border-hover);
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled='true']) {
       background: var(--btn-#{$variant}-bg-active);
       color: var(--btn-#{$variant}-text-active);
       border-color: var(--btn-#{$variant}-border-active);
@@ -57,34 +108,20 @@
   }
 }
 
-.button--sm {
-  height: var(--btn-height-sm);
-  padding-inline: var(--btn-padding-x-sm);
-  gap: var(--btn-gap-sm);
-  font-size: var(--font-size-xs);
-}
-
-.button--md {
-  height: var(--btn-height-md);
-  padding-inline: var(--btn-padding-x-md);
-  gap: var(--btn-gap-md);
-  font-size: var(--font-size-sm);
-}
-
-.button--lg {
-  height: var(--btn-height-lg);
-  padding-inline: var(--btn-padding-x-lg);
-  gap: var(--btn-gap-lg);
-  font-size: var(--font-size-md);
-}
-
 .button__spinner {
+  position: absolute;
+  inset: 0;
   width: var(--btn-spinner-size-md);
   height: var(--btn-spinner-size-md);
+  margin: auto;
   border: var(--border-width-medium) solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-full);
   animation: button-spin var(--duration-spin) linear infinite;
+}
+
+.button[aria-busy='true'] .button__content {
+  visibility: hidden;
 }
 
 .button--sm .button__spinner {

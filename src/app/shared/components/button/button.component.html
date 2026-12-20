@@ -5,12 +5,14 @@
   [attr.aria-busy]="loading()"
   (click)="pressed.emit()"
 >
-  <ng-content select="[button-leading]" />
   @if (loading()) {
     <span class="button__spinner" aria-hidden="true"></span>
   }
-  <span class="button__label">
-    <ng-content />
+  <span class="button__content">
+    <ng-content select="[button-leading]" />
+    <span class="button__label">
+      <ng-content />
+    </span>
+    <ng-content select="[button-trailing]" />
   </span>
-  <ng-content select="[button-trailing]" />
 </button>

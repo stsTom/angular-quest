@@ -136,7 +136,9 @@ describe('ButtonComponent content', () => {
     const fixture = TestBed.createComponent(TestHostWithIconsComponent);
     await fixture.whenStable();
 
-    const children = Array.from<Element>(fixture.nativeElement.querySelector('button').children);
+    const children = Array.from<Element>(
+      fixture.nativeElement.querySelector('.button__content').children,
+    );
     const leading = children.findIndex((el) => el.classList.contains('icon-leading'));
     const label = children.findIndex((el) => el.classList.contains('button__label'));
     const trailing = children.findIndex((el) => el.classList.contains('icon-trailing'));
