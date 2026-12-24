@@ -1,0 +1,59 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: $header-search-max-width;
+  margin-inline: auto;
+}
+
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-search__label {
+  @include visually-hidden;
+}
+
+.header-search__icon {
+  position: absolute;
+  left: $input-padding-x;
+  width: $icon-size-small;
+  height: $icon-size-small;
+  fill: none;
+  stroke: $icon-muted;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.header-search__input {
+  width: 100%;
+  min-width: 0;
+  height: $input-height;
+  padding: 0 $input-padding-x 0 calc($input-padding-x * 2 + $icon-size-small);
+  border: $border-width-thin solid $input-border;
+  border-radius: $corner-small;
+  background: $input-bg;
+  color: $input-text;
+  font-size: $font-size-body-medium;
+  transition: border-color $transition-fast;
+
+  @include focus-ring;
+
+  &::placeholder {
+    color: $input-placeholder;
+  }
+
+  &:hover {
+    border-color: $input-border-hover;
+  }
+
+  &:focus {
+    border-color: $input-border-focus;
+  }
+}

@@ -1,3 +1,4 @@
 <header class="app-header">
   <app-header-brand tagline="Level up your Angular skills" />
+  <app-header-search [query]="searchQuery()" (searchSubmit)="handleSearch($event)" />
 </header>

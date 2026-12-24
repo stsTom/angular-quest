@@ -70,6 +70,7 @@
   --border-width-thick: var(--size-1);
 
   --header-height: var(--size-16);
+  --header-search-max-width: 480px;
   --footer-height: var(--size-14);
 
   --sidebar-width: 256px;
@@ -308,6 +309,14 @@ $avatar-size: var(--avatar-size-md);
 
 // Inputs
 $input-height: var(--input-height-md);
+$input-padding-x: var(--input-padding-x);
+$input-bg: var(--input-bg);
+$input-border: var(--input-border);
+$input-border-hover: var(--input-border-hover);
+$input-border-focus: var(--input-border-focus);
+$input-text: var(--input-text);
+$input-placeholder: var(--input-placeholder);
+$icon-muted: var(--icon-muted);
 
 // Accessibility
 $opacity-disabled: var(--opacity-disabled);
@@ -315,6 +324,7 @@ $touch-target-min: var(--touch-target-min);
 
 // Layout
 $header-height: var(--header-height);
+$header-search-max-width: var(--header-search-max-width);
 $footer-height: var(--footer-height);
 $sidebar-width: var(--sidebar-width);
 
