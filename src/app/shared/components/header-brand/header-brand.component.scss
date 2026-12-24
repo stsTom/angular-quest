@@ -1,0 +1,49 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: $size-3;
+}
+
+.header-brand__logo {
+  flex-shrink: 0;
+  width: $size-8;
+  height: $size-8;
+}
+
+.header-brand__shield {
+  fill: $color-brand;
+}
+
+.header-brand__glyph {
+  fill: $color-white;
+}
+
+.header-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header-brand__name {
+  @include text-style($font-size-headline-small, $font-weight-semibold, $line-height-tight);
+  @include truncate;
+}
+
+.header-brand__tagline {
+  @include text-style($font-size-label-medium, $font-weight-regular, $line-height-tight);
+  @include truncate;
+
+  color: $color-on-bg-low;
+
+  @include down(md) {
+    display: none;
+  }
+}

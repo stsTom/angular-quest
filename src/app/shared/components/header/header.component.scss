@@ -27,7 +27,3 @@
     padding: 0 $size-8;
   }
 }
-
-.app-header__title {
-  @include text-style($font-size-headline-small, $font-weight-semibold, $line-height-tight);
-}
