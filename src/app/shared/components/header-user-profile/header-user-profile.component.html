@@ -1,0 +1,13 @@
+<div class="user-profile">
+  @if (user().avatarUrl; as avatarUrl) {
+    <img class="user-profile__avatar" [src]="avatarUrl" alt="" aria-hidden="true" />
+  } @else {
+    <span class="user-profile__avatar user-profile__avatar--initials" aria-hidden="true">
+      {{ initials() }}
+    </span>
+  }
+  <div class="user-profile__info">
+    <span class="user-profile__name">{{ user().name }}</span>
+    <span class="user-profile__role">{{ user().role }}</span>
+  </div>
+</div>
