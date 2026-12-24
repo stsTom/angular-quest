@@ -218,6 +218,8 @@ $color-error: var(--color-error);
 $color-error-border: var(--color-error-border);
 $color-outline: var(--color-outline);
 $color-outline-variant: var(--color-outline-variant);
+$color-bg-header: var(--color-bg-header);
+$border-subtle: var(--border-subtle);
 
 // Sizes
 $size-0: var(--size-0);
@@ -242,6 +244,9 @@ $size-17: var(--size-17);
 $size-18: var(--size-18);
 $size-19: var(--size-19);
 $size-20: var(--size-20);
+
+// Borders
+$border-width-thin: var(--border-width-thin);
 
 // Radius
 $corner-extra-small: var(--radius-xs);

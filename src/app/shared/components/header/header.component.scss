@@ -1,0 +1,33 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: $z-header;
+  display: block;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: $size-3;
+  height: $header-height;
+  padding: 0 $size-4;
+  border-bottom: $border-width-thin solid $border-subtle;
+  background: $color-bg-header;
+
+  @include respond-to(md) {
+    gap: $size-4;
+    padding: 0 $size-6;
+  }
+
+  @include respond-to(xl) {
+    gap: $size-6;
+    padding: 0 $size-8;
+  }
+}
+
+.app-header__title {
+  @include text-style($font-size-headline-small, $font-weight-semibold, $line-height-tight);
+}
