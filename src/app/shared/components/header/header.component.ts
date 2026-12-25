@@ -23,10 +23,15 @@ export class HeaderComponent {
 
   protected readonly currentUser = CURRENT_USER_MOCK;
   protected readonly searchQuery = signal('');
+  protected readonly profileMenuOpen = signal(false);
   protected readonly darkTheme = computed(() => this.themeService.theme() === 'dark');
 
   protected handleSearch(query: string): void {
     this.searchQuery.set(query);
+  }
+
+  protected toggleProfileMenu(): void {
+    this.profileMenuOpen.update((open) => !open);
   }
 
   protected toggleTheme(): void {

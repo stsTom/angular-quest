@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { User } from '../../../core/models/user.model';
 
 @Component({
@@ -9,6 +9,8 @@ import { User } from '../../../core/models/user.model';
 })
 export class HeaderUserProfileComponent {
   readonly user = input.required<User>();
+  readonly expanded = input(false);
+  readonly profileMenuToggle = output<void>();
 
   protected readonly initials = computed(() =>
     this.user()

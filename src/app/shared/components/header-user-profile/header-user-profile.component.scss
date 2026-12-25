@@ -7,9 +7,24 @@
 }
 
 .user-profile {
+  @include button-reset;
+  @include interactive;
+  @include focus-ring;
+
   display: flex;
   align-items: center;
-  gap: $size-3;
+  gap: $size-2;
+  max-width: 100%;
+  padding: $size-1 $size-2 $size-1 $size-1;
+  border-radius: $corner-small;
+
+  &:hover {
+    background-color: $icon-button-bg-hover;
+  }
+
+  &:active {
+    background-color: $icon-button-bg-active;
+  }
 }
 
 .user-profile__avatar {
@@ -51,4 +66,20 @@
 
   color: $color-on-bg-low;
   text-transform: capitalize;
+}
+
+.user-profile__chevron {
+  flex-shrink: 0;
+  width: $icon-size-small;
+  height: $icon-size-small;
+  fill: none;
+  stroke: $icon-default;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform $transition-fast;
+}
+
+.user-profile__chevron--open {
+  transform: rotate(180deg);
 }
