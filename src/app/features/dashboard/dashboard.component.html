@@ -1,1 +1,49 @@
-<p>dashboard works!</p>
+<section class="ui-kit" aria-labelledby="ui-kit-title">
+  <h1 id="ui-kit-title" class="ui-kit__title">UI Kit</h1>
+  <p class="ui-kit__hint">
+    Hover, press or Tab through the buttons to see their interactive states.
+  </p>
+
+  <h2 class="ui-kit__heading">Variants: default, disabled, loading</h2>
+  @for (example of variants; track example.variant) {
+    <div class="ui-kit__row">
+      <app-button [variant]="example.variant">{{ example.label }}</app-button>
+      <app-button [variant]="example.variant" [disabled]="true">{{ example.label }}</app-button>
+      <app-button [variant]="example.variant" [loading]="true">{{ example.label }}</app-button>
+    </div>
+  }
+
+  <h2 class="ui-kit__heading">Sizes and icons</h2>
+  <div class="ui-kit__row">
+    <app-button size="sm">
+      <svg
+        button-leading
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      Add task
+    </app-button>
+    <app-button size="md">
+      Next question
+      <svg
+        button-trailing
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </app-button>
+    <app-button size="lg">Upgrade to Pro</app-button>
+  </div>
+
+  <h2 class="ui-kit__heading">Full width</h2>
+  <app-button [fullWidth]="true">Submit quiz</app-button>
+</section>
