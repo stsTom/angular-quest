@@ -70,6 +70,8 @@
   --border-width-thick: var(--size-1);
 
   --header-height: var(--size-16);
+  --header-search-max-width: 480px;
+  --header-profile-name-max-width: var(--size-18);
   --footer-height: var(--size-14);
 
   --sidebar-width: 256px;
@@ -218,6 +220,8 @@ $color-error: var(--color-error);
 $color-error-border: var(--color-error-border);
 $color-outline: var(--color-outline);
 $color-outline-variant: var(--color-outline-variant);
+$color-bg-header: var(--color-bg-header);
+$border-subtle: var(--border-subtle);
 
 // Sizes
 $size-0: var(--size-0);
@@ -242,6 +246,9 @@ $size-17: var(--size-17);
 $size-18: var(--size-18);
 $size-19: var(--size-19);
 $size-20: var(--size-20);
+
+// Borders
+$border-width-thin: var(--border-width-thin);
 
 // Radius
 $corner-extra-small: var(--radius-xs);
@@ -297,12 +304,26 @@ $icon-size-small: var(--icon-size-sm);
 $icon-size-medium: var(--icon-size-md);
 $icon-size-large: var(--icon-size-lg);
 $icon-button-size: var(--icon-btn-size-md);
+$icon-default: var(--icon-default);
+$icon-hover: var(--icon-hover);
+$icon-button-bg-hover: var(--icon-btn-bg-hover);
+$icon-button-bg-active: var(--icon-btn-bg-active);
 
 // Avatars
 $avatar-size: var(--avatar-size-md);
+$avatar-initials-bg: var(--avatar-initials-bg);
+$avatar-initials-text: var(--avatar-initials-text);
 
 // Inputs
 $input-height: var(--input-height-md);
+$input-padding-x: var(--input-padding-x);
+$input-bg: var(--input-bg);
+$input-border: var(--input-border);
+$input-border-hover: var(--input-border-hover);
+$input-border-focus: var(--input-border-focus);
+$input-text: var(--input-text);
+$input-placeholder: var(--input-placeholder);
+$icon-muted: var(--icon-muted);
 
 // Accessibility
 $opacity-disabled: var(--opacity-disabled);
@@ -310,6 +331,8 @@ $touch-target-min: var(--touch-target-min);
 
 // Layout
 $header-height: var(--header-height);
+$header-search-max-width: var(--header-search-max-width);
+$header-profile-name-max-width: var(--header-profile-name-max-width);
 $footer-height: var(--footer-height);
 $sidebar-width: var(--sidebar-width);
 

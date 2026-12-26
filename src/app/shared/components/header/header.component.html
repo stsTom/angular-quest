@@ -1,0 +1,12 @@
+<header class="app-header">
+  <app-header-brand tagline="Level up your Angular skills" />
+  <app-header-search [query]="searchQuery()" (searchSubmit)="handleSearch($event)" />
+  <div class="app-header__actions">
+    <app-header-actions [darkTheme]="darkTheme()" (themeToggle)="toggleTheme()" />
+    <app-header-user-profile
+      [user]="currentUser"
+      [expanded]="profileMenuOpen()"
+      (profileMenuToggle)="toggleProfileMenu()"
+    />
+  </div>
+</header>
