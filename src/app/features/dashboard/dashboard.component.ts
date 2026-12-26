@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ButtonComponent } from '../../shared/components/button/button.component';
+import { SidebarMotivationalCardComponent } from '../../shared/components/sidebar/sidebar-motivational-card/sidebar-motivational-card.component';
 
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ghost';
 
@@ -9,7 +10,7 @@ interface VariantExample {
 }
 
 @Component({
-  imports: [ButtonComponent],
+  imports: [ButtonComponent, SidebarMotivationalCardComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.component.scss',
   templateUrl: './dashboard.component.html',
