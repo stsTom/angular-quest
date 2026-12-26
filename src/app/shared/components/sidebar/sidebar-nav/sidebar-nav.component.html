@@ -1,0 +1,21 @@
+<nav class="sidebar-nav" aria-label="Primary navigation">
+  @for (group of groups(); track $index) {
+    <div class="sidebar-nav__group">
+      @if (group.label) {
+        <h2 class="sidebar-nav__heading">{{ group.label }}</h2>
+      }
+      <ul class="sidebar-nav__list">
+        @for (item of group.items; track item.id) {
+          <li>
+            <app-sidebar-nav-item
+              [item]="item"
+              [active]="item.id === activeItem()"
+              [activeChildId]="activeItem()"
+              (itemSelected)="activeItemChange.emit($event)"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</nav>

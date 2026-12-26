@@ -1,0 +1,29 @@
+@use '../../../../../styles/tokens' as *;
+@use '../../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: $size-4;
+}
+
+.sidebar-nav__heading {
+  @include text-style($font-size-label-medium, $font-weight-semibold, $line-height-tight);
+
+  margin: 0 0 $size-2;
+  padding: 0 var(--nav-item-padding-x);
+  color: $color-on-bg-low;
+}
+
+.sidebar-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: $size-1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
