@@ -17,6 +17,12 @@
   border-bottom: $border-width-thin solid $border-subtle;
   background: $color-bg-header;
 
+  @include down(md) {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: $size-2;
+  }
+
   @include respond-to(md) {
     gap: $size-4;
     padding: 0 $size-6;
@@ -33,4 +39,8 @@
   flex-shrink: 0;
   align-items: center;
   gap: $size-2;
+
+  @include down(md) {
+    margin-left: auto;
+  }
 }

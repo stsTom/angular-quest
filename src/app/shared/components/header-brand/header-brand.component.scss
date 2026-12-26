@@ -3,7 +3,7 @@
 
 :host {
   display: block;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .header-brand {

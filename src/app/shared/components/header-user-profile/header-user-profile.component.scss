@@ -49,6 +49,8 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  max-width: $header-profile-name-max-width;
+  text-align: left;
 
   @include down(md) {
     @include visually-hidden;

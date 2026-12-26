@@ -71,6 +71,7 @@
 
   --header-height: var(--size-16);
   --header-search-max-width: 480px;
+  --header-profile-name-max-width: var(--size-18);
   --footer-height: var(--size-14);
 
   --sidebar-width: 256px;
@@ -331,6 +332,7 @@ $touch-target-min: var(--touch-target-min);
 // Layout
 $header-height: var(--header-height);
 $header-search-max-width: var(--header-search-max-width);
+$header-profile-name-max-width: var(--header-profile-name-max-width);
 $footer-height: var(--footer-height);
 $sidebar-width: var(--sidebar-width);
 
