@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
-import { NavItem } from '../../core/models/nav-item.model';
 import { ButtonComponent } from '../../shared/components/button/button.component';
-import { SidebarNavItemComponent } from '../../shared/components/sidebar/sidebar-nav-item/sidebar-nav-item.component';
+import { SidebarNavComponent } from '../../shared/components/sidebar/sidebar-nav/sidebar-nav.component';
+import { NAV_ITEMS } from '../../shared/constants/nav-items';
 
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ghost';
 
@@ -11,25 +11,14 @@ interface VariantExample {
 }
 
 @Component({
-  imports: [ButtonComponent, SidebarNavItemComponent],
+  imports: [ButtonComponent, SidebarNavComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.component.scss',
   templateUrl: './dashboard.component.html',
 })
 export class DashboardComponent {
   protected readonly activeNavItem = signal('dashboard');
-  protected readonly navExamples: NavItem[] = [
-    { id: 'dashboard', label: 'Dashboard', icon: 'M3 11l9-8 9 8M5 10v10h14V10' },
-    {
-      id: 'topics',
-      label: ' Topics',
-      icon: 'M4 6h16M4 12h16M4 18h16',
-      children: [
-        { id: 'components', label: 'Components' },
-        { id: 'signals', label: 'Signals' },
-      ],
-    },
-  ];
+  protected readonly navItems = NAV_ITEMS;
 
   protected readonly variants: VariantExample[] = [
     { variant: 'primary', label: 'Continue learning' },
