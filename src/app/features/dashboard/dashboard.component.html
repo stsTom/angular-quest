@@ -46,4 +46,16 @@
 
   <h2 class="ui-kit__heading">Full width</h2>
   <app-button [fullWidth]="true">Submit quiz</app-button>
+
+  <h2 class="ui-kit__heading">Sidebar nav item</h2>
+  <div class="ui-kit__nav">
+    @for (item of navExamples; track item.id) {
+      <app-sidebar-nav-item
+        [item]="item"
+        [active]="item.id === activeNavItem()"
+        [activeChildId]="activeNavItem()"
+        (itemSelected)="activeNavItem.set($event)"
+      />
+    }
+  </div>
 </section>

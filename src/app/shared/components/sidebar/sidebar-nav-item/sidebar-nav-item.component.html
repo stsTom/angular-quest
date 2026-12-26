@@ -1,0 +1,39 @@
+@let children = item().children;
+
+<button
+  class="nav-item"
+  type="button"
+  [class.nav-item--current]="active() || (hasActiveChild() && !expanded())"
+  [attr.aria-current]="active() ? 'page' : null"
+  [attr.aria-expanded]="children?.length ? expanded() : null"
+  [attr.aria-controls]="children?.length ? submenuId() : null"
+  (click)="children?.length ? toggle() : itemSelected.emit(item().id)"
+>
+  <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path [attr.d]="item().icon" />
+  </svg>
+  <span class="nav-item__label">{{ item().label }}</span>
+  @if (children?.length) {
+    <svg class="nav-item__icon nav-item__chevron" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  }
+</button>
+
+@if (children?.length) {
+  <ul class="nav-item__submenu" [id]="submenuId()" [hidden]="!expanded()">
+    @for (child of children; track child.id) {
+      <li>
+        <button
+          class="nav-item nav-item--sub"
+          type="button"
+          [class.nav-item--current]="child.id === activeChildId()"
+          [attr.aria-current]="child.id === activeChildId() ? 'page' : null"
+          (click)="itemSelected.emit(child.id)"
+        >
+          <span class="nav-item__label">{{ child.label }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}
