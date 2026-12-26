@@ -1,15 +1,7 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  linkedSignal,
-  output,
-} from '@angular/core';
+import { Component, computed, input, linkedSignal, output } from '@angular/core';
 import { NavItem } from '../../../../core/models/nav-item.model';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-sidebar-nav-item',
   styleUrl: './sidebar-nav-item.component.scss',
   templateUrl: './sidebar-nav-item.component.html',
@@ -28,5 +20,13 @@ export class SidebarNavItemComponent {
 
   protected toggle(): void {
     this.expanded.update((expanded) => !expanded);
+  }
+
+  protected activate(): void {
+    if (this.item().children?.length) {
+      this.toggle();
+    } else {
+      this.itemSelected.emit(this.item().id);
+    }
   }
 }
