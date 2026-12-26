@@ -21,9 +21,9 @@ export class SidebarNavComponent {
 
   protected readonly groups = computed(() =>
     this.items().reduce<NavGroup[]>((groups, item) => {
-      const last = groups.at(-1);
-      if (last && last.label === item.group) {
-        last.items.push(item);
+      const group = groups.find(({ label }) => label === item.group);
+      if (group) {
+        group.items.push(item);
       } else {
         groups.push({ label: item.group, items: [item] });
       }

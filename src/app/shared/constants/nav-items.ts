@@ -29,7 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     id: 'admin',
-    label: 'Admin',
+    label: 'Admin / Moderation',
     group: 'Account',
     icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
   },

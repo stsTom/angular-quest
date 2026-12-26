@@ -31,6 +31,17 @@ describe('SidebarNavComponent', () => {
     expect(children().map((child) => child.componentInstance.item())).toEqual(NAV_ITEMS);
   });
 
+  it('merges items of the same group that are not adjacent', async () => {
+    const element = await render([
+      { id: 'a', label: 'A', icon: '', group: 'Learn' },
+      { id: 'b', label: 'B', icon: '', group: 'Account' },
+      { id: 'c', label: 'C', icon: '', group: 'Learn' },
+    ]);
+    const headings = [...element.querySelectorAll('h2')].map((h) => h.textContent);
+
+    expect(headings).toEqual(['Learn', 'Account']);
+  });
+
   it('renders one heading per group', async () => {
     const element = await render(NAV_ITEMS);
     const headings = [...element.querySelectorAll('h2')].map((h) => h.textContent);
