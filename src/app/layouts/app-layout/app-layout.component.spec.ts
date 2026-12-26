@@ -18,4 +18,8 @@ describe('AppLayoutComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('renders the footer', () => {
+    expect(fixture.nativeElement.querySelector('app-footer')).not.toBeNull();
+  });
 });
