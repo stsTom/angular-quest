@@ -1,0 +1,87 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.user-profile {
+  @include button-reset;
+  @include interactive;
+  @include focus-ring;
+
+  display: flex;
+  align-items: center;
+  gap: $size-2;
+  max-width: 100%;
+  padding: $size-1 $size-2 $size-1 $size-1;
+  border-radius: $corner-small;
+
+  &:hover {
+    background-color: $icon-button-bg-hover;
+  }
+
+  &:active {
+    background-color: $icon-button-bg-active;
+  }
+}
+
+.user-profile__avatar {
+  flex-shrink: 0;
+  width: $avatar-size;
+  height: $avatar-size;
+  border-radius: $corner-full;
+  object-fit: cover;
+}
+
+.user-profile__avatar--initials {
+  @include text-style($font-size-label-medium, $font-weight-semibold, $line-height-tight);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $avatar-initials-bg;
+  color: $avatar-initials-text;
+}
+
+.user-profile__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: $header-profile-name-max-width;
+  text-align: left;
+
+  @include down(md) {
+    @include visually-hidden;
+  }
+}
+
+.user-profile__name {
+  @include text-style($font-size-label-large, $font-weight-medium, $line-height-tight);
+  @include truncate;
+}
+
+.user-profile__role {
+  @include text-style($font-size-label-small, $font-weight-regular, $line-height-tight);
+  @include truncate;
+
+  color: $color-on-bg-low;
+  text-transform: capitalize;
+}
+
+.user-profile__chevron {
+  flex-shrink: 0;
+  width: $icon-size-small;
+  height: $icon-size-small;
+  fill: none;
+  stroke: $icon-default;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform $transition-fast;
+}
+
+.user-profile__chevron--open {
+  transform: rotate(180deg);
+}
