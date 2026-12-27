@@ -121,7 +121,7 @@
 }
 
 .button[aria-busy='true'] .button__content {
-  visibility: hidden;
+  opacity: 0;
 }
 
 .button--sm .button__spinner {
