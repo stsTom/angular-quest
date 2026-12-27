@@ -1,0 +1,36 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: $header-height;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $size-6;
+  width: $sidebar-width;
+  height: calc(100dvh - $header-height);
+  padding: $size-4;
+  overflow-y: auto;
+  background: var(--color-bg-sidebar);
+}
+
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+@include down(md) {
+  .sidebar {
+    width: var(--sidebar-width-collapsed);
+    padding: $size-4 $size-1;
+  }
+
+  app-sidebar-motivational-card {
+    display: none;
+  }
+}

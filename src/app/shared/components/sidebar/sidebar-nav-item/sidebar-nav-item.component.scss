@@ -48,7 +48,7 @@
   height: $icon-size-medium;
   fill: none;
   stroke: var(--nav-item-icon);
-  stroke-width: 2;
+  stroke-width: var(--size-05);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -78,5 +78,30 @@
 
   &[hidden] {
     display: none;
+  }
+}
+
+@include down(md) {
+  .nav-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: $size-1;
+    height: auto;
+    min-height: $size-12;
+    padding: $size-2 $size-1;
+    font-size: $font-size-label-small;
+    text-align: center;
+  }
+
+  .nav-item--sub {
+    min-height: $nav-item-height;
+  }
+
+  .nav-item__label {
+    flex: none;
+    max-width: 100%;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
