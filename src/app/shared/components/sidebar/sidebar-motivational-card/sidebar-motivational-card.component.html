@@ -1,0 +1,7 @@
+<section class="card">
+  <h3 class="card__title">{{ title() }}</h3>
+  <p class="card__text">{{ text() }}</p>
+  <app-button size="sm" [fullWidth]="true" (pressed)="action.emit()">
+    {{ buttonLabel() }}
+  </app-button>
+</section>

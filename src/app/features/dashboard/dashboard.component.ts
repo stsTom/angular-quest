@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ButtonComponent } from '../../shared/components/button/button.component';
+import { SidebarMotivationalCardComponent } from '../../shared/components/sidebar/sidebar-motivational-card/sidebar-motivational-card.component';
 import { SidebarNavComponent } from '../../shared/components/sidebar/sidebar-nav/sidebar-nav.component';
 import { NAV_ITEMS } from '../../shared/constants/nav-items';
 
@@ -11,7 +12,7 @@ interface VariantExample {
 }
 
 @Component({
-  imports: [ButtonComponent, SidebarNavComponent],
+  imports: [ButtonComponent, SidebarMotivationalCardComponent, SidebarNavComponent],
   selector: 'app-dashboard',
   styleUrl: './dashboard.component.scss',
   templateUrl: './dashboard.component.html',
