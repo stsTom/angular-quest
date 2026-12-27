@@ -1,3 +1,4 @@
+@use '../../../../styles/tokens' as *;
 @use '../../../../styles/mixins' as *;
 
 :host {
@@ -7,14 +8,14 @@
 
 .sidebar {
   position: sticky;
-  top: var(--header-height);
+  top: $header-height;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--size-6);
-  width: var(--sidebar-width);
-  height: calc(100dvh - var(--header-height));
-  padding: var(--size-4);
+  gap: $size-6;
+  width: $sidebar-width;
+  height: calc(100dvh - $header-height);
+  padding: $size-4;
   overflow-y: auto;
   background: var(--color-bg-sidebar);
 }
@@ -26,7 +27,7 @@
 @include down(md) {
   .sidebar {
     width: var(--sidebar-width-collapsed);
-    padding: var(--size-4) var(--size-1);
+    padding: $size-4 $size-1;
   }
 
   app-sidebar-motivational-card {

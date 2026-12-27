@@ -48,7 +48,7 @@
   height: $icon-size-medium;
   fill: none;
   stroke: var(--nav-item-icon);
-  stroke-width: 2;
+  stroke-width: var(--size-05);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -85,16 +85,16 @@
   .nav-item {
     flex-direction: column;
     justify-content: center;
-    gap: var(--size-1);
+    gap: $size-1;
     height: auto;
-    min-height: var(--size-12);
-    padding: var(--size-2) var(--size-1);
-    font-size: var(--font-size-2xs);
+    min-height: $size-12;
+    padding: $size-2 $size-1;
+    font-size: $font-size-label-small;
     text-align: center;
   }
 
   .nav-item--sub {
-    min-height: var(--nav-item-height);
+    min-height: $nav-item-height;
   }
 
   .nav-item__label {
