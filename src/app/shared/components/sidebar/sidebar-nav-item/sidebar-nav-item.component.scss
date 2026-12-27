@@ -81,20 +81,20 @@
   }
 }
 
-@media (max-width: 767px) {
+@include down(md) {
   .nav-item {
     flex-direction: column;
     justify-content: center;
     gap: var(--size-1);
     height: auto;
-    min-height: 3.5rem;
+    min-height: var(--size-12);
     padding: var(--size-2) var(--size-1);
-    font-size: 0.6875rem;
+    font-size: var(--font-size-2xs);
     text-align: center;
   }
 
   .nav-item--sub {
-    min-height: 2.75rem;
+    min-height: var(--nav-item-height);
   }
 
   .nav-item__label {

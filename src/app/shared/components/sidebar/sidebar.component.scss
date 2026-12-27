@@ -1,3 +1,5 @@
+@use '../../../../styles/mixins' as *;
+
 :host {
   display: block;
   flex-shrink: 0;
@@ -21,9 +23,9 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 767px) {
+@include down(md) {
   .sidebar {
-    width: 5.5rem;
+    width: var(--sidebar-width-collapsed);
     padding: var(--size-4) var(--size-1);
   }
 
