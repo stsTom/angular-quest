@@ -7,5 +7,6 @@ export interface NavItem {
   id: string;
   label: string;
   icon: string;
+  group?: string;
   children?: NavSubItem[];
 }
