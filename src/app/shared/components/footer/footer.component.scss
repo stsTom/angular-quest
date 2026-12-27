@@ -39,7 +39,7 @@
 .footer__members {
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--size-4);
   margin: 0;
