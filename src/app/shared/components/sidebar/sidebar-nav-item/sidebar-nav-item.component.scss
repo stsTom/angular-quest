@@ -1,0 +1,82 @@
+@use '../../../../../styles/tokens' as *;
+@use '../../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.nav-item {
+  @include button-reset;
+  @include interactive;
+  @include focus-ring-inset;
+  @include text-style($font-size-label-large, $font-weight-medium, $line-height-tight);
+
+  display: flex;
+  align-items: center;
+  gap: var(--nav-item-gap);
+  width: 100%;
+  height: $nav-item-height;
+  padding: 0 var(--nav-item-padding-x);
+  border-radius: $corner-small;
+  color: var(--nav-item-text);
+
+  &:hover {
+    background: var(--nav-item-bg-hover);
+    color: var(--nav-item-text-hover);
+  }
+
+  &:active {
+    background: var(--nav-item-bg-pressed);
+  }
+}
+
+.nav-item--sub {
+  height: $nav-subitem-height;
+  padding-left: var(--nav-subitem-indent);
+  color: var(--nav-subitem-text);
+}
+
+.nav-item--current,
+.nav-item--current:hover {
+  background: var(--nav-item-bg-current);
+  color: var(--nav-item-text-current);
+}
+
+.nav-item__icon {
+  flex-shrink: 0;
+  width: $icon-size-medium;
+  height: $icon-size-medium;
+  fill: none;
+  stroke: var(--nav-item-icon);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-item--current .nav-item__icon {
+  stroke: var(--nav-item-icon-current);
+}
+
+.nav-item__label {
+  @include truncate;
+
+  flex: 1;
+}
+
+.nav-item__chevron {
+  transition: transform $transition-fast;
+}
+
+[aria-expanded='true'] .nav-item__chevron {
+  transform: rotate(180deg);
+}
+
+.nav-item__submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
