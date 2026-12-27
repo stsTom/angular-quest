@@ -1,0 +1,45 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: $size-2;
+}
+
+.header-actions__button {
+  @include button-reset;
+  @include interactive;
+  @include focus-ring;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: $icon-button-size;
+  height: $icon-button-size;
+  border-radius: $corner-small;
+  color: $icon-default;
+
+  &:hover {
+    background-color: $icon-button-bg-hover;
+    color: $icon-hover;
+  }
+
+  &:active {
+    background-color: $icon-button-bg-active;
+  }
+}
+
+.header-actions__icon {
+  width: $icon-size-medium;
+  height: $icon-size-medium;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

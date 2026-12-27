@@ -1,0 +1,15 @@
+<div class="header-brand">
+  <svg class="header-brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+    <path class="header-brand__shield" d="M16 2 29 6.5 27 24 16 30 5 24 3 6.5Z" />
+    <path
+      class="header-brand__glyph"
+      d="M16 7 9 23h2.8l1.4-3.6h5.6l1.4 3.6H23L16 7Zm-1.8 10 1.8-4.6 1.8 4.6h-3.6Z"
+    />
+  </svg>
+  <div class="header-brand__text">
+    <span class="header-brand__name">Angular Quest</span>
+    @if (tagline(); as tagline) {
+      <span class="header-brand__tagline">{{ tagline }}</span>
+    }
+  </div>
+</div>
